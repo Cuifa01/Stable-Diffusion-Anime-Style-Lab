@@ -8,6 +8,30 @@
 
 原有 `shiny skin`、`blush` 等内容标签和完整 Negative Prompt 保留。Negative Prompt 中 EasyNegative LoRA 标签存在，但是否实际激活尚未核实。
 
+## 标准 LoRA 训练效果检测排版（后续所有版本强制遵守）
+
+**适用范围：** 所有 Myonstyle LoRA 训练完成后的出图评估，包括不同训练轮次、Rank、Caption、Learning Rate 等实验。以下为**当前及后续测试的统一规范**；本页下方早期 v1 实验权重属于历史记录，不要求回填或重排。
+
+- **横轴（固定六列，顺序不可更改）：** `Zero` → `0.3` → `0.6` → `0.8` → `1.0` → `Original Reference`。不得为了减少出图量擅自删除任意一列，也不得改成以角色或 Steps 为列的排版。
+- **纵轴（可变）：** 每一行对应一个**LoRA 训练 Checkpoint 的 Steps**，依当前测试选定的步数升序排列。测试可以选择 3、5 或其他数量的 Checkpoint；这里的 Steps **不是 NeoForge 采样步数**。
+- **每个角色一张完整 Contact Sheet**，不能将多个角色合并成“每行一个角色”的替代版式。每行都展示固定的六列，图片保持比例，不拉伸或任意裁切。
+- **Zero：** 无 Myonstyle LoRA，也不使用原始画师串和 `nyalia`；只用相同底模及对应的场景内容 Prompt。
+- **0.3 / 0.6 / 0.8 / 1.0：** 使用该行对应的 Myonstyle Checkpoint，保留触发词 `myonstyle`，移除原画师串与 `nyalia`；列名即 LoRA 强度。
+- **Original Reference：** 使用原画师串 + `nyalia`，不加载 Myonstyle LoRA。这是参考风格生成基准，**不是所选训练图的原始 PNG**。
+- **控制变量：** 对同一角色／场景，固定 Seed、除风格模块外的 Prompt 内容、Negative Prompt、底模、Sampler、Scheduler、CFG、尺寸、Hires.fix、ADetailer 等推理参数；仅按列切换风格条件，按行切换训练 Checkpoint。不同角色可各自固定独立 Seed 和场景。
+- **减少重复生成：** Zero 和 Original Reference 与训练 Checkpoint 无关，每个角色各生成一次即可，在各 Steps 行重复引用；其余每个 Checkpoint 分别生成四种 LoRA 权重图。
+- **交付与验证：** 保留单张 PNG、对应 Prompt/Seed/模型/权重/Checkpoint 元数据和按统一版式制作的 Contact Sheet；只自动校验技术正确性，画风质量由人工评价。
+
+例如仅测试 1500、2000、2500 Steps 时，应使用 **3 行 × 6 列**（下表的“图片”代表相应位置的图片）：
+
+| LoRA Checkpoint Steps ↓ / 权重 → | Zero | 0.3 | 0.6 | 0.8 | 1.0 | Original Reference |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1500 | 图片 | 图片 | 图片 | 图片 | 图片 | 图片 |
+| 2000 | 图片 | 图片 | 图片 | 图片 | 图片 | 图片 |
+| 2500 | 图片 | 图片 | 图片 | 图片 | 图片 | 图片 |
+
+以上为默认且必须执行的训练 LoRA 检测格式；**未来只更换纵轴所选 Steps，不更换横轴**，除非用户明确要求修改这项规范。
+
 ## 第一轮：五个参考场景
 
 Youmu / Reimu / Sakuya / Marisa / Sanae；对比 **Baseline / 0.7 / 0.8 / 0.9 / 1.0**。
