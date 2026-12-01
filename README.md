@@ -4,7 +4,7 @@
 
 A personal anime-style image generation project built around **Stable Diffusion WebUI NeoForge** and the **WAI-illustrious-SDX / Illustrious SDXL** model family. The focus is a clearly documented **generation configuration** for a consistent anime style.
 
-> **Scope:** This repository documents a personal generation setup and visual experiments. It does not claim a new diffusion algorithm or a visually evaluated, released model.
+> **Scope:** This repository documents a personal generation setup, LoRA training, and fixed-condition visual comparisons. Model weights are kept locally.
 
 ## 1. Myon_style — Visual Goal
 
@@ -16,7 +16,7 @@ A personal anime-style image generation project built around **Stable Diffusion 
 
 The visual style is produced using a Signature Style Preset combining artist-style tags and a LoRA. Detailed settings are documented in `style/signature-style.txt`.
 
-**Naming distinction:** `Myon_style` names my visual style. A separate personal **Myonstyle_v1 LoRA** completed its first formal training on 2026-11-05; preliminary visual comparisons are underway. It is **not** the LoRA used to produce the published examples.
+`Myon_style` names my visual style. The showcase above uses the original artist-tag and `nyalia` preset. My separately trained Myonstyle_v1 LoRA series now uses the **v1.6 checkpoint at 2000 steps with an inference weight of 0.8** as its default. [LoRA training overview](lora-training/README.md)
 
 ## 2. NeoForge SDXL Configuration
 
@@ -93,6 +93,4 @@ Further notes: [`docs/comparisons.md`](docs/comparisons.md).
 
 I began putting this personal workflow into practice in **July 2025** and only **recently organized and uploaded** the material to GitHub.
 
-My personal **Myonstyle_v1 LoRA** completed 1,125/1,125 optimizer steps with Ostris AI Toolkit on 2026-11-05 using 45 paired images and captions. Five training checkpoints were saved. Preliminary visual comparisons led to a wider weight range and additional character tests; generalization has not been established. No weights are released here. The formal training run and curves are in [`lora-training/lora-training.md`](lora-training/lora-training.md), with test design in [`lora-training/lora-evaluation.md`](lora-training/lora-evaluation.md).
-
-The current priority is documenting clear **NeoForge + SDXL configuration and visual comparisons**, with honest separation between the established generation setup, existing visual comparisons, and experiments still in progress.
+The Myonstyle_v1 LoRA series began with a 1,125-step AI Toolkit run on 45 images on 2026-11-05. Later rounds expanded the dataset, tested a higher LoRA rank, and shortened captions to fit both SDXL text encoders. On 2026-12-01, I selected **v1.6 at 2,000 steps and inference weight 0.8** after visually reviewing 54 fixed-condition generations of Sanae, Yuuka, and Hoshino. This is my preferred configuration for the tested prompts. [Development history and evaluation result](lora-training/lora-development-log.md)
