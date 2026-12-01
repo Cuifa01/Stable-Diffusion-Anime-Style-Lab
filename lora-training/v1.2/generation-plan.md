@@ -1,17 +1,17 @@
-# Myonstyle v2｜候选图生成与筛选方案
+# Myonstyle v1.2｜候选图生成与筛选方案
 
 > 记录日期：2026-11-09  
 > 状态：**首轮 24 张小样本已完成并记录分析；下一轮尚未实施**。本文不是已验证有效的正式批量生成配置。
 
 ## 1. 目标与边界
 
-- 目标：为 **Myonstyle v2 画风 LoRA** 筛选能体现人物面部、发丝、线条、明暗与阴影风格的高质量图片，而不是训练特定角色或场景。
+- 目标：为 **Myonstyle v1.2 画风 LoRA** 筛选能体现人物面部、发丝、线条、明暗与阴影风格的高质量图片，而不是训练特定角色或场景。
 - 总体目标流程：**250 张候选 → 人工筛选 120 张 → 100 张训练 + 20 张保留检验**。
 - **不混入 v1 现有的 45 张**。
 - 先完成小样本测试，再决定是否调整组合配额、删除不稳定变量或补充定向样本。
 - 已有资料仍作为基础，不覆盖：
-  - `lora-training/v2/prompt-framework.md`：原始 Prompt 结构、固定风格块、负面词与 NeoForge 参数。
-  - `lora-training/v2/character-outfit-bindings.md`：12 位角色及服装/发型绑定（含未核实的草稿项）。
+  - `lora-training/v1.2/prompt-framework.md`：原始 Prompt 结构、固定风格块、负面词与 NeoForge 参数。
+  - `lora-training/v1.2/character-outfit-bindings.md`：12 位角色及服装/发型绑定（含未核实的草稿项）。
 
 ## 2. 当前已确认的设计决策
 

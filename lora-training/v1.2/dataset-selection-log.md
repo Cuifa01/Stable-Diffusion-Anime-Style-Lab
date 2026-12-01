@@ -1,4 +1,4 @@
-# Myonstyle v2｜训练图片筛选记录
+# Myonstyle v1.2｜训练图片筛选记录
 
 > 更新：2026-11-14｜状态：**选图和数据集划分已完成，训练 Caption 尚未制作**。
 
@@ -20,12 +20,12 @@
 
 - 最终 130 张全部有归属，三组互不重复；复制图片与来源的 SHA-256 校验一致。第二次分组较第一次有 **44 张**改变组别。
 - **注意：**因为所有简单背景都进了训练集，评估集没有简单背景；这套评估划分不能单独检验简单背景上的表现。
-- **目前还没训练 v2。**已有 WD14 和部分 JoyCaption 只是原始辅助打标，**不能直接当作最终训练 Caption**。下一步先从训练集抽 10 张检查 Danbooru 风格 Caption，再为训练集制作同名 `.txt`。
+- **截至 2026-11-14 选图阶段尚未训练 v1.2。**已有 WD14 和部分 JoyCaption 只是原始辅助打标，**不能直接当作最终训练 Caption**。下一步先从训练集抽 10 张检查 Danbooru 风格 Caption，再为训练集制作同名 `.txt`。
 
 ## 本地文件在哪里
 
-- 当前图片分组：`D:\AI_painting\Training\Datasets\Myon_style_v2\`
-- 最终分组清单与校验报告：`D:\AI_painting\Tools\Codex_Workspace\Reports\Myonstyle_v2_dataset_split_v2_20261114\`
-- 原图及打标文件：`D:\AI_painting\Output\NeoForge\Myonstyle_v2\`
+- 当前图片分组：`D:\AI_painting\Training\Datasets\Myonstyle_v1.2\`
+- 最终分组清单与校验报告（历史归档保留原名）：`D:\AI_painting\Archive\Experiments\2026-11\Myonstyle\Reports\Myonstyle_v2_dataset_split_v2_20261114\`
+- 原图及打标文件：`D:\AI_painting\Output\NeoForge\Myonstyle_v1.2\`
 
 **这里只在 GitHub 记录流程与结果；图片、完整 Sidecar 和训练数据仍保存在本地。**

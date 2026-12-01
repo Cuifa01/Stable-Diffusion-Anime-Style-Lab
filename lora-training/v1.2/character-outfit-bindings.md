@@ -1,4 +1,4 @@
-# Myonstyle v2｜角色固定包（Animadex 核对版 · 讨论稿）
+# Myonstyle v1.2｜角色固定包（Animadex 核对版 · 讨论稿）
 
 以下采用 NeoForge Prompt 写法。角色名中的括号使用 `\\(` 和 `\\)` 转义。
 
